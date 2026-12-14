@@ -30,7 +30,8 @@ p{margin:0 0 10px;max-width:68ch}
 .wrap{max-width:1240px;margin:0 auto}
 .top{background:var(--navy);color:#fff}.top .sub{color:#c9cbe6}.top .meter .sub,.top .fg .sub{color:var(--mute)}.top .fg,.top .meter{color:var(--ink)}.top .tag{color:var(--red)}
 .hr{display:flex;flex-direction:column;gap:14px}.hl{align-self:center}.figs.fw{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0}
-.coin{width:min(190px,50vw);height:min(190px,50vw);margin:0 auto;cursor:grab;touch-action:pan-y}.coin canvas{display:block;width:100%!important;height:100%!important}
+.coin{width:min(190px,50vw);height:min(190px,50vw);margin:0 auto;cursor:grab;touch-action:pan-y}
+.coin{perspective:800px;display:grid;place-items:center;cursor:grab;touch-action:pan-y}.c3{position:relative;width:86%;aspect-ratio:1;transform-style:preserve-3d;will-change:transform}.c3>*{position:absolute;inset:0;border-radius:50%}.c3 img{width:100%;height:100%;object-fit:cover;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid #f39a2b;box-shadow:0 0 22px rgba(243,154,43,.35)}.c3 .ed{background:#c9741a;border:3px solid #f39a2b}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,36px) clamp(20px,4vw,56px);align-items:start}
 .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:22px}
 .fg{background:var(--card);padding:14px 16px}
@@ -155,7 +156,7 @@ h2{font-size:clamp(20px,6vw,24px)}
     <p class="sub">WhatsApp figures from the account on 14 Dec 2026; followers as of 10 Dec 2026; Instagram post figures cover 10 Sep to 9 Dec 2026.</p>
   </div>
   <div class="hr">
-    <div class="coin" id="coin" aria-hidden="true"></div>
+    <div class="coin" id="coin" aria-hidden="true"><div class="c3" id="c3"><span class="ed" style="transform:translateZ(-4px)"></span><span class="ed" style="transform:translateZ(-2px)"></span><span class="ed"></span><span class="ed" style="transform:translateZ(2px)"></span><span class="ed" style="transform:translateZ(4px)"></span><img src="img/coin-face.jpg" alt="" style="transform:translateZ(6px)"><img src="img/coin-face.jpg" alt="" style="transform:rotateY(180deg) translateZ(6px)"></div></div>
     <div class="meter" id="platforms">
     <h3><span>Audience by platform</span><span class="sub" style="font-weight:400;font-size:14px">Dec 2026</span></h3>
     <div id="meters"></div>
@@ -252,7 +253,6 @@ h2{font-size:clamp(20px,6vw,24px)}
   <p class="copy">© 2026 UNNGRAM TV. All rights reserved. · <a href="index.html?full=1">Full version</a></p>
 </div></section>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <div class="lb-ov" id="lbov" role="dialog" aria-label="Screenshot"><button type="button" class="lb-x" aria-label="Close">×</button><img id="lbimg" alt=""></div>
 <script>
 {
@@ -285,28 +285,12 @@ document.getElementById("brands").innerHTML=BRANDS.map((b,i)=>`<img src="img/bra
 {const ov=document.getElementById("lbov"),oi=document.getElementById("lbimg");document.querySelectorAll(".gal figure").forEach(f=>{f.tabIndex=0;const open=()=>{const im=f.querySelector("img");oi.src=im.src;oi.alt=im.alt;ov.classList.add("on")};f.addEventListener("click",open);f.addEventListener("keydown",e=>{if(e.key==="Enter")open()})});ov.addEventListener("click",()=>ov.classList.remove("on"));document.addEventListener("keydown",e=>{if(e.key==="Escape")ov.classList.remove("on")})}
 {const b=document.getElementById("cpbtn");b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText("9040527273");b.textContent="Copied"}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById("acct"));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selected: press copy"}setTimeout(()=>b.textContent="Copy account number",2500)})}
 const pend=t=>`<span class="pill p">${t}</span>`;
-/* 3D lion coin (three.js) */
-try{if(window.THREE){const el=document.getElementById("coin"),T=window.THREE;
-const rn=new T.WebGLRenderer({antialias:true,alpha:true});rn.setPixelRatio(Math.min(2,window.devicePixelRatio||1));el.appendChild(rn.domElement);
-const sc=new T.Scene(),cam=new T.PerspectiveCamera(35,1,0.1,50);cam.position.set(0,0,5.2);
-sc.add(new T.AmbientLight(0xffffff,0.55));const kl=new T.DirectionalLight(0xffffff,0.9);kl.position.set(2,3,4);sc.add(kl);const rl=new T.PointLight(0xf39a2b,1.2,10);rl.position.set(-3,-1,2);sc.add(rl);
-const tex=new T.TextureLoader().load("img/coin-face.jpg");tex.anisotropy=4;
-const face=new T.MeshStandardMaterial({map:tex,metalness:0.2,roughness:0.5}),edge=new T.MeshStandardMaterial({color:0xf39a2b,metalness:0.8,roughness:0.3});
-const cap=new T.MeshStandardMaterial({color:0x121543});const coin=new T.Mesh(new T.CylinderGeometry(1.25,1.25,0.18,72),[edge,cap,cap]);coin.rotation.x=Math.PI/2;
-const cg=new T.CircleGeometry(1.25,72),fr=new T.Mesh(cg,face),bk=new T.Mesh(cg,face);fr.position.z=0.092;bk.position.z=-0.092;bk.rotation.y=Math.PI;
-const ring=new T.Mesh(new T.TorusGeometry(1.27,0.05,16,96),edge);
-const g=new T.Group();g.add(coin);g.add(fr);g.add(bk);g.add(ring);sc.add(g);
-const pts=new T.BufferGeometry(),n=90,a=new Float32Array(n*3);let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
-for(let i=0;i<n;i++){const r=1.6+rnd()*0.9,th=rnd()*Math.PI*2;a[i*3]=Math.cos(th)*r;a[i*3+1]=(rnd()-0.5)*1.6;a[i*3+2]=Math.sin(th)*r}
-pts.setAttribute("position",new T.BufferAttribute(a,3));const dots=new T.Points(pts,new T.PointsMaterial({color:0xf39a2b,size:0.05}));sc.add(dots);
-const size=()=>{const w=el.clientWidth;rn.setSize(w,w,false);cam.aspect=1;cam.updateProjectionMatrix()};const cro=new ResizeObserver(size);cro.observe(el);size();
-const still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;let drag=null,vy=0.012;
-el.addEventListener("pointerdown",e=>{drag=e.clientX;el.setPointerCapture(e.pointerId)});
-el.addEventListener("pointermove",e=>{if(drag===null)return;g.rotation.y+=(e.clientX-drag)*0.01;drag=e.clientX});
-el.addEventListener("pointerup",()=>{drag=null});
-g.rotation.y=still?-0.35:0;
-const tick=()=>{if(!still&&drag===null)g.rotation.y+=vy;dots.rotation.y-=still?0:0.002;g.position.y=still?0:Math.sin(performance.now()/900)*0.05;rn.render(sc,cam);requestAnimationFrame(tick)};tick()}
-else document.getElementById("coin").remove()}catch(e){const c=document.getElementById("coin");if(c)c.remove()}
+/* 3D lion coin: CSS 3D, no WebGL or CDN, works offline, from a file and on older phones */
+{const el=document.getElementById("coin"),c3=document.getElementById("c3");if(el&&c3){const still=matchMedia("(prefers-reduced-motion: reduce)").matches;let a=still?-25:0,drag=null;
+el.addEventListener("pointerdown",e=>{drag=e.clientX;try{el.setPointerCapture(e.pointerId)}catch(_){}});
+el.addEventListener("pointermove",e=>{if(drag===null)return;a+=(e.clientX-drag)*0.8;drag=e.clientX});
+const end=()=>{drag=null};el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end);
+const tick=t=>{if(!still&&drag===null)a+=0.7;c3.style.transform="translateY("+(still?0:Math.sin(t/900)*3).toFixed(2)+"px) rotateY("+a.toFixed(1)+"deg)";requestAnimationFrame(tick)};requestAnimationFrame(tick)}}
 }
 </script>
 <div class="bbar" aria-label="Quick actions"><a class="bw" href="https://wa.me/2348025510984?text=Hello%20UNNGRAM%20TV%2C%20I%20want%20to%20book%20an%20advert" target="_blank" rel="noopener">Book on WhatsApp</a><a class="bp" href="#pay">Pay</a></div>
