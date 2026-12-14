@@ -15,6 +15,8 @@
    TYPE Inter Tight 600 for titles and figures, Inter for text
    LAYOUT laptop: title + figures left, platform meters right; then full-width strips. phone: stacked */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d24);--panel:light-dark(#eef0f8,#141741);--card:light-dark(#ffffff,#10133a);--ink:light-dark(#121543,#eef0fa);--mute:light-dark(#4b4f73,#a9acd0);--rule:light-dark(#d4d7ea,#2a2e5e);--steel:light-dark(#8a8fb8,#5d628f);--red:#f39a2b;--red2:light-dark(#a85a00,#ffb45c);--navy:#121543}
+@supports not (color:light-dark(#fff,#000)){:root{--bg:#ffffff;--panel:#eef0f8;--card:#ffffff;--ink:#121543;--mute:#4b4f73;--rule:#d4d7ea;--steel:#8a8fb8;--red2:#a85a00}}
+@supports not (background:color-mix(in srgb,red 50%,blue)){.trk,.hb .t{background:#e3e5f1}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -247,7 +249,7 @@ h2{font-size:clamp(20px,6vw,24px)}
     <p>Send a WhatsApp message or call with what you want to promote and when, and we will book your slot.</p>
     <div class="contact"><span><b>WhatsApp or call</b> 0802 551 0984</span><span><b>Instagram and TikTok</b> @unngram_</span><span><b>Email</b> unngramcontacts@gmail.com</span></div>
   </div>
-  <p class="copy">© 2026 UNNGRAM TV. All rights reserved. · <a href="index.html">Full version</a></p>
+  <p class="copy">© 2026 UNNGRAM TV. All rights reserved. · <a href="index.html?full=1">Full version</a></p>
 </div></section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>

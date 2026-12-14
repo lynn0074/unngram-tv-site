@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>/* phones go to the mobile version unless ?full=1 */try{if(!/[?&]full=1/.test(location.search)&&matchMedia("(max-width:600px)").matches)location.replace("mobile.html"+location.hash)}catch(e){}</script>
 <title>UNNGRAM TV</title>
 <meta name="claude:search" content="A one-page website and media kit with an introduction, audience statistics, WhatsApp Status reach, an advertising rate card, client reviews and the logos of brands worked with, for a campus news and entertainment media brand, covering WhatsApp, Instagram and TikTok. It shows follower counts by platform, Instagram reach with screenshots, audience age, gender and location, and which post formats and topics perform best. It includes screenshots of the insights as proof, in navy and orange, with a spinning 3D logo coin.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,6 +16,8 @@
    TYPE Inter Tight 600 for titles and figures, Inter for text
    LAYOUT laptop: title + figures left, platform meters right; then full-width strips. phone: stacked */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d24);--panel:light-dark(#eef0f8,#141741);--card:light-dark(#ffffff,#10133a);--ink:light-dark(#121543,#eef0fa);--mute:light-dark(#4b4f73,#a9acd0);--rule:light-dark(#d4d7ea,#2a2e5e);--steel:light-dark(#8a8fb8,#5d628f);--red:#f39a2b;--red2:light-dark(#a85a00,#ffb45c);--navy:#121543}
+@supports not (color:light-dark(#fff,#000)){:root{--bg:#ffffff;--panel:#eef0f8;--card:#ffffff;--ink:#121543;--mute:#4b4f73;--rule:#d4d7ea;--steel:#8a8fb8;--red2:#a85a00}}
+@supports not (background:color-mix(in srgb,red 50%,blue)){.trk,.hb .t{background:#e3e5f1}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -97,7 +100,7 @@ html{scroll-padding-top:60px}
 @media(max-width:860px){.revs{grid-template-columns:minmax(0,1fr)}}
 a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
 @media(max-width:860px){.figs.fw{grid-template-columns:repeat(2,minmax(0,1fr))}.hero,.cols2{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:6.5em minmax(0,1fr) 4.6em}.row .v{font-size:17px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}}
+@media(max-width:600px){html{scroll-padding-top:110px}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:6.5em minmax(0,1fr) 4.6em}.row .v{font-size:17px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}}
 </style>
 </head>
 <body>
